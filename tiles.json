@@ -1,0 +1,39 @@
+{
+  "tilejson": "2.2.0",
+  "name": "Mapspedia Kampus VMT",
+  "description": "Vector Map Tile piramida tiles/{z}/{x}/{y}.pbf (z = 0-20) dari Mapspedia.geojson.",
+  "version": "1.0.0",
+  "scheme": "xyz",
+  "tiles": [
+    "https://bagus0630.github.io/geojson/tiles/{z}/{x}/{y}.pbf"
+  ],
+  "minzoom": 0,
+  "maxzoom": 20,
+  "bounds": [
+    107.574767,
+    -6.874753,
+    107.577172,
+    -6.871916
+  ],
+  "center": [
+    107.575969,
+    -6.873335,
+    17
+  ],
+  "vector_layers": [
+    {
+      "id": "kampus",
+      "description": "Gedung, jalur jalan, dan titik kampus dari Mapspedia.geojson",
+      "minzoom": 0,
+      "maxzoom": 20,
+      "fields": {
+        "Gedung": "String",
+        "nama": "String",
+        "kategori": "String",
+        "tipe": "String",
+        "fill": "String",
+        "deskripsi": "String"
+      }
+    }
+  ]
+}

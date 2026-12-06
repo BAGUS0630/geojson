@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VMT Viewer — Mapspedia Kampus</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        color: #1e293b;
+        background: #0f172a;
+      }
+      #map {
+        position: fixed;
+        inset: 0;
+      }
+      .hud {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        z-index: 10;
+        width: min(360px, calc(100vw - 32px));
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(203, 213, 225, 0.8);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+      }
+      .hud h1 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .hud p {
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: #475569;
+        line-height: 1.45;
+      }
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .badge {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      .links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+      }
+      .links a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .links a:hover { text-decoration: underline; }
+      .popup-title { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+      .popup-meta { font-size: 11px; color: #64748b; margin-bottom: 4px; }
+      .popup-desc { font-size: 12px; color: #334155; }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <aside class="hud">
+      <h1>Vector Map Tile (VMT) Viewer</h1>
+      <p>Menampilkan piramida <code>tiles/{z}/{x}/{y}.pbf</code> (<code>z = 0–20</code>) dari <code>Mapspedia.geojson</code>.</p>
+      <div class="badge-row">
+        <span class="badge" id="tile-coord">z=17 · 17/104703/68044.pbf</span>
+      </div>
+      <div class="links">
+        <a href="./tiles.json" target="_blank" rel="noopener">tiles.json</a>
+        <a href="./">Kembali ke Peta Utama</a>
+      </div>
+    </aside>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script>
+      const tileCoordEl = document.getElementById("tile-coord");
+      const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+      async function init() {
+        const res = await fetch("./tiles.json");
+        const tilejson = await res.json();
+        const tileUrlTemplate = isLocal
+          ? new URL("./tiles/{z}/{x}/{y}.pbf", window.location.href).href
+          : tilejson.tiles[0];
+
+        const map = new maplibregl.Map({
+          container: "map",
+          center: [tilejson.center[0], tilejson.center[1]],
+          zoom: tilejson.center[2] || 17,
+          minZoom: 0,
+          maxZoom: 20,
+          style: {
+            version: 8,
+            sources: {
+              osm: {
+                type: "raster",
+                tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+                tileSize: 256,
+                attribution: "&copy; OpenStreetMap contributors",
+              },
+              kampus_vmt: {
+                type: "vector",
+                tiles: [tileUrlTemplate],
+                minzoom: tilejson.minzoom,
+                maxzoom: tilejson.maxzoom,
+                bounds: tilejson.bounds,
+              },
+            },
+            layers: [
+              { id: "osm-basemap", type: "raster", source: "osm" },
+              {
+                id: "kampus-buildings-fill",
+                type: "fill",
+                source: "kampus_vmt",
+                "source-layer": "kampus",
+                filter: ["==", ["geometry-type"], "Polygon"],
+                paint: {
+                  "fill-color": ["coalesce", ["get", "fill"], "#3b82f6"],
+                  "fill-opacity": 0.72,
+                },
+              },
+              {
+                id: "kampus-buildings-outline",
+                type: "line",
+                source: "kampus_vmt",
+                "source-layer": "kampus",
+                filter: ["==", ["geometry-type"], "Polygon"],
+                paint: {
+                  "line-color": "#ffffff",
+                  "line-width": 1.6,
+                },
+              },
+              {
+                id: "kampus-roads",
+                type: "line",
+                source: "kampus_vmt",
+                "source-layer": "kampus",
+                filter: ["==", ["geometry-type"], "LineString"],
+                layout: { "line-cap": "round", "line-join": "round" },
+                paint: {
+                  "line-color": "#b45309",
+                  "line-width": 3,
+                },
+              },
+              {
+                id: "kampus-points",
+                type: "circle",
+                source: "kampus_vmt",
+                "source-layer": "kampus",
+                filter: ["==", ["geometry-type"], "Point"],
+                paint: {
+                  "circle-radius": 4.5,
+                  "circle-color": "#1d4ed8",
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-width": 1.5,
+                },
+              },
+            ],
+          },
+        });
+
+        map.addControl(new maplibregl.NavigationControl(), "bottom-right");
+
+        function updateHud() {
+          const z = Math.round(map.getZoom());
+          const c = map.getCenter();
+          const n = Math.pow(2, z);
+          const x = Math.max(0, Math.min(n - 1, Math.floor(((c.lng + 180) / 360) * n)));
+          const rad = (c.lat * Math.PI) / 180;
+          const y = Math.max(
+            0,
+            Math.min(n - 1, Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n))
+          );
+          tileCoordEl.textContent = `z=${z} · ${z}/${x}/${y}.pbf`;
+        }
+
+        map.on("load", updateHud);
+        map.on("move", updateHud);
+        map.on("zoom", updateHud);
+
+        const interactiveLayers = ["kampus-buildings-fill", "kampus-roads", "kampus-points"];
+        for (const layerId of interactiveLayers) {
+          map.on("mouseenter", layerId, () => {
+            map.getCanvas().style.cursor = "pointer";
+          });
+          map.on("mouseleave", layerId, () => {
+            map.getCanvas().style.cursor = "";
+          });
+        }
+
+        map.on("click", (e) => {
+          const features = map.queryRenderedFeatures(e.point, { layers: interactiveLayers });
+          if (!features.length) return;
+          const props = features[0].properties || {};
+          const title = props.nama || props.Gedung || "Fitur Kampus";
+          const kategori = props.kategori ? `<div class="popup-meta">${props.kategori}</div>` : "";
+          const desc = props.deskripsi ? `<div class="popup-desc">${props.deskripsi}</div>` : "";
+          new maplibregl.Popup()
+            .setLngLat(e.lngLat)
+            .setHTML(`<div class="popup-title">${title}</div>${kategori}${desc}`)
+            .addTo(map);
+        });
+      }
+
+      init();
+    </script>
+  </body>
+</html>

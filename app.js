@@ -11,15 +11,6 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
 
-const campusTileBounds = L.latLngBounds([-6.874764, 107.574802], [-6.871893, 107.577227]);
-const rasterTilesLayer = L.tileLayer("https://bagus0630.github.io/geojson/tiles/{z}/{x}/{y}.png", {
-  minZoom: 15,
-  maxZoom: 19,
-  bounds: campusTileBounds,
-  zIndex: 2,
-  attribution: "Raster Tile Pyramid (GitHub Pages)",
-}).addTo(map);
-
 const searchInput = document.querySelector("#map-search");
 const searchResults = document.querySelector("#search-results");
 const statusMessage = document.querySelector("#status-message");
@@ -30,8 +21,6 @@ const buildingCount = document.querySelector("#building-count");
 const roadCount = document.querySelector("#road-count");
 const roadsToggle = document.querySelector("#roads-toggle");
 const buildingsToggle = document.querySelector("#buildings-toggle");
-const tilesToggle = document.querySelector("#tiles-toggle");
-const tileZoomInfo = document.querySelector("#tile-zoom-info");
 const routeStartInput = document.querySelector("#route-start-input");
 const routeEndInput = document.querySelector("#route-end-input");
 const routeMessage = document.querySelector("#route-message");
@@ -344,21 +333,6 @@ map.on("click", (event) => {
   });
   setRoutePoint(selectedPoint, event.latlng);
 });
-function updateTileZoomInfo() {
-  if (!tileZoomInfo) return;
-  const z = map.getZoom();
-  const center = map.getCenter();
-  const n = Math.pow(2, z);
-  const x = Math.floor(((center.lng + 180) / 360) * n);
-  const rad = (center.lat * Math.PI) / 180;
-  const y = Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n);
-  const inRange = z >= 15 && z <= 19;
-  tileZoomInfo.textContent = inRange
-    ? `Zoom ${z} · ${z}/${x}/${y}.png`
-    : `Zoom ${z} (tile aktif di z15–z19)`;
-}
-
-map.on("zoomend moveend", updateTileZoomInfo);
 map.on("zoomend", updateBuildingLabelVisibility);
 
 document.querySelector("#pick-start").addEventListener("click", () => activatePointSelection("start"));
@@ -426,11 +400,6 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-tilesToggle?.addEventListener("change", () => {
-  if (tilesToggle.checked) rasterTilesLayer.addTo(map);
-  else map.removeLayer(rasterTilesLayer);
-});
-
 roadsToggle.addEventListener("change", () => {
   if (!roadsLayer) return;
   if (roadsToggle.checked) roadsLayer.addTo(map);
@@ -484,5 +453,4 @@ document.querySelector("#open-sidebar").addEventListener("click", () => {
 });
 
 L.control.zoom({ position: "bottomright" }).addTo(map);
-updateTileZoomInfo();
 loadMapData();

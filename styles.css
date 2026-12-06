@@ -113,7 +113,6 @@ kbd { display: grid; width: 24px; height: 26px; flex: none; place-items: center;
 .layer-row { position: relative; display: flex; min-height: 58px; align-items: center; gap: 12px; cursor: pointer; }
 .layer-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 13px; }
 .layer-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-.tile-icon { background: #ecf9f3; color: #2a9d6f; }
 .road-icon { background: #fff4ef; color: #e5825e; }
 .building-icon { background: #f0f4ff; color: #6488dc; }
 .layer-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }

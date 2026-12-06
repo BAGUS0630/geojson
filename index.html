@@ -7,7 +7,6 @@
     <meta name="description" content="Cari gedung kampus, lihat jalan, dan rencanakan perjalanan di peta interaktif.">
     <title>Jelajah+ — Peta Kampus</title>
     <link rel="preconnect" href="https://tile.openstreetmap.org">
-    <link rel="preconnect" href="https://bagus0630.github.io">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="./styles.css">
   </head>
@@ -76,12 +75,6 @@
 
         <section class="layers" aria-labelledby="layers-title">
           <h2 class="eyebrow" id="layers-title">TAMPILAN PETA</h2>
-          <label class="layer-row">
-            <span class="layer-icon tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>
-            <span class="layer-copy"><strong>Raster Tile (VMT)</strong><small id="tile-zoom-info">Piramid z15–z19 · tiles/{z}/{x}/{y}.png</small></span>
-            <input type="checkbox" id="tiles-toggle" checked aria-label="Tampilkan layer raster tile piramid">
-            <span class="switch" aria-hidden="true"></span>
-          </label>
           <label class="layer-row">
             <span class="layer-icon road-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 19 5-14h4l5 14M9 15h6"/></svg></span>
             <span class="layer-copy"><strong>Jaringan jalan</strong><small>Jalan sekitar dan jalur kampus</small></span>
