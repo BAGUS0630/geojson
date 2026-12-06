@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f9fc">
+    <meta name="description" content="Cari gedung kampus, lihat jalan, dan rencanakan perjalanan di peta interaktif.">
+    <title>Jelajah+ — Peta Kampus</title>
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link rel="preconnect" href="https://bagus0630.github.io">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Panel pencarian peta">
+        <a class="brand" href="./" aria-label="Jelajah+, beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-7.3 8-13A8 8 0 1 0 4 9c0 5.7 8 13 8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg>
+          </span>
+          <span class="brand-copy"><strong>jelajah<span>+</span></strong><small>PETA KAMPUS</small></span>
+        </a>
+
+        <label class="search-box" for="map-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="map-search" type="search" placeholder="Cari gedung kampus" autocomplete="off" aria-label="Cari gedung kampus">
+          <kbd>/</kbd>
+        </label>
+        <div class="search-results" id="search-results" role="listbox" aria-label="Hasil pencarian" hidden></div>
+
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">PETA INTERAKTIF</p>
+          <h1 id="page-title">Jelajahi<br>area kampus.</h1>
+          <p class="intro-copy">Temukan gedung dan jalan kampus dengan mudah.</p>
+          <div class="stats">
+            <span class="stat"><i class="dot dot-building"></i><strong id="building-count">Memuat gedung</strong></span>
+            <span class="stat"><i class="dot dot-road"></i><strong id="road-count">Memuat jalan</strong></span>
+          </div>
+        </section>
+
+        <section class="directions" aria-labelledby="directions-title">
+          <div class="directions-heading">
+            <div>
+              <p class="eyebrow">PETUNJUK ARAH</p>
+              <h2 id="directions-title">Rute perjalanan</h2>
+            </div>
+            <button class="text-button" id="clear-route" type="button">Hapus</button>
+          </div>
+          <div class="route-point">
+            <span class="route-symbol route-start" aria-hidden="true">A</span>
+            <div class="route-point-field">
+              <label for="route-start-input">Titik berangkat</label>
+              <input id="route-start-input" type="text" placeholder="Pilih titik di peta" readonly>
+            </div>
+            <button class="pick-point" id="pick-start" type="button" aria-pressed="false">Pilih</button>
+          </div>
+          <div class="route-point">
+            <span class="route-symbol route-end" aria-hidden="true">B</span>
+            <div class="route-point-field">
+              <label for="route-end-input">Titik tujuan</label>
+              <input id="route-end-input" type="text" placeholder="Pilih titik di peta" readonly>
+            </div>
+            <button class="pick-point" id="pick-end" type="button" aria-pressed="false">Pilih</button>
+          </div>
+          <button class="route-button" id="find-route" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+            Cari rute
+          </button>
+          <p class="route-message" id="route-message" aria-live="polite">Pilih titik berangkat dan tujuan pada peta.</p>
+        </section>
+
+        <section class="explore" aria-live="polite">
+          <h2 id="explore-title">Jelajahi peta</h2>
+          <p id="explore-copy">Cari gedung atau pilih titik untuk memulai perjalanan.</p>
+        </section>
+
+        <section class="layers" aria-labelledby="layers-title">
+          <h2 class="eyebrow" id="layers-title">TAMPILAN PETA</h2>
+          <label class="layer-row">
+            <span class="layer-icon tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>
+            <span class="layer-copy"><strong>Raster Tile (VMT)</strong><small id="tile-zoom-info">Piramid z15–z19 · tiles/{z}/{x}/{y}.png</small></span>
+            <input type="checkbox" id="tiles-toggle" checked aria-label="Tampilkan layer raster tile piramid">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="layer-row">
+            <span class="layer-icon road-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 19 5-14h4l5 14M9 15h6"/></svg></span>
+            <span class="layer-copy"><strong>Jaringan jalan</strong><small>Jalan sekitar dan jalur kampus</small></span>
+            <input type="checkbox" id="roads-toggle" checked aria-label="Tampilkan jaringan jalan">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="layer-row">
+            <span class="layer-icon building-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12M8 20v-5h8v5M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+            <span class="layer-copy"><strong>Gedung kampus</strong><small>Nama dan area setiap gedung</small></span>
+            <input type="checkbox" id="buildings-toggle" checked aria-label="Tampilkan gedung kampus">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </section>
+
+        <div class="sidebar-footer">
+          <span class="status-dot" id="status-dot"></span>
+          <p id="status-message" role="status">Memuat data peta…</p>
+          <button class="icon-button close-sidebar" id="close-sidebar" type="button" aria-label="Tutup panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <section class="map-shell" aria-label="Peta interaktif">
+        <div id="map" role="application" aria-label="Peta interaktif area kampus"></div>
+        <button class="icon-button open-sidebar" id="open-sidebar" type="button" aria-label="Buka panel pencarian">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="location-button" id="locate-button" type="button" aria-label="Gunakan lokasi saya">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+          <span class="location-tooltip">Lokasi saya</span>
+        </button>
+        <div class="map-legend" aria-label="Legenda peta">
+          <span><i class="legend-road"></i>Jaringan jalan</span>
+          <span><i class="legend-building"></i>Gedung kampus</span>
+        </div>
+      </section>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
