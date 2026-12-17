@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jelajah Kampus — Aplikasi Peta Kampus Android</title>
+  <meta name="description" content="Aplikasi Android native MapLibre untuk menjelajahi gedung dan jalur kampus dari server Vector Map Tile (VMT) GitHub Pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="modulepreload" href="main.js" />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.40/api.min.js" />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.40/storage.min.js" />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/crootjs/lib@0.0.40/element.min.js" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <span class="nav-dot"></span> Jelajah Kampus
+      </a>
+      <div class="nav-links">
+        <a href="#features">Fitur</a>
+        <a href="#download">Download</a>
+        <a href="../vmt.html" target="_blank" rel="noopener">VMT Web</a>
+        <a href="../" target="_blank" rel="noopener">Peta Web</a>
+        <a href="https://github.com/BAGUS0630/geojson" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-badge">Native Kotlin · MapLibre SDK · Vector Map Tile</p>
+      <h1>Peta Kampus<br>langsung di genggaman.</h1>
+      <p class="hero-sub">
+        Jelajah Kampus adalah aplikasi Android native berbasis MapLibre yang mengambil
+        data gedung dan jalur kampus langsung dari server Vector Map Tile (<code>.pbf</code>)
+        di GitHub Pages.
+      </p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">Download APK</a>
+        <a href="https://github.com/BAGUS0630/geojson/tree/main/android" class="btn btn-ghost" target="_blank" rel="noopener">Lihat Source Code</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="card-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="card-title">MapLibre Native · VMT</span>
+      </div>
+      <div class="card-body">
+        <p><span class="mono-key">sdk</span> : org.maplibre.gl:android-sdk:13.8.0</p>
+        <p><span class="mono-key">vmt</span> : https://bagus0630.github.io/geojson/tiles/{z}/{x}/{y}.pbf</p>
+        <p><span class="mono-key">zoom</span> : 0 – 20 (Piramid MVT)</p>
+        <p><span class="mono-key">layer</span> : kampus (Gedung, Jalan, Titik)</p>
+        <p class="mono-ok">✓ Auto-tag &amp; Auto-release APK via GitHub Actions</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="features" id="features">
+    <h2>Dibangun untuk Navigasi Kampus</h2>
+    <div class="features-grid">
+      <div class="feat">
+        <div class="feat-icon">🗺️</div>
+        <h3>MapLibre Native SDK</h3>
+        <p>Rendering peta vektor mulus berbasis Kotlin native tanpa WebView berat.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🧱</div>
+        <h3>Vector Map Tile (.pbf)</h3>
+        <p>Mengonsumsi piramida tile z0–z20 dari server statis GitHub Pages.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🏛️</div>
+        <h3>Info Gedung Interaktif</h3>
+        <p>Ketuk gedung atau jalur kampus untuk menampilkan nama, kategori, dan deskripsi.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🚀</div>
+        <h3>Auto Tag &amp; Release APK</h3>
+        <p>Setiap push ke branch main otomatis menaikkan tag versi dan merilis APK terbaru.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <h2>Download Aplikasi</h2>
+    <p class="dl-sub">Unduh file APK rilis terbaru langsung dari GitHub Releases.</p>
+
+    <div class="dl-cards" id="dl-cards">
+      <a class="dl-card" id="dl-apk" href="https://github.com/BAGUS0630/geojson/releases/latest/download/jelajah-kampus.apk">
+        <span class="dl-icon">📱</span>
+        <span class="dl-info">
+          <strong>Download APK</strong>
+          <small id="dl-apk-info">Direct install · Android 7.0+</small>
+        </span>
+        <span class="dl-arrow">↓</span>
+      </a>
+    </div>
+
+    <p class="dl-version" id="dl-version">Memuat informasi rilis terbaru…</p>
+  </section>
+
+  <footer class="footer">
+    <p>
+      Jelajah Kampus · Powered by
+      <a href="https://croot.js.org/" target="_blank" rel="noopener">croot.js</a> &amp;
+      <a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre Native</a>.
+    </p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
