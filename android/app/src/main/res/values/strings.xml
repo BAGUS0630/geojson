@@ -1,6 +1,10 @@
 <resources>
-    <string name="app_name">Jelajah Kampus</string>
-    <string name="map_subtitle">Vector Map Tile (MapLibre Native)</string>
-    <string name="tap_hint">Ketuk gedung atau jalur untuk melihat informasi.</string>
-    <string name="recenter">Pusatkan Peta</string>
+    <string name="app_name">Jelajah+ Kampus</string>
+    <string name="map_subtitle">VMT GitHub Pages · Siap dijelajahi</string>
+    <string name="tap_hint">Ketuk gedung atau buka menu kiri untuk mencari &amp; melihat rute.</string>
+    <string name="recenter">Pusatkan ke kampus</string>
+    <string name="my_location">Lokasi saya</string>
+    <string name="open_menu">Buka panel pencarian</string>
+    <string name="close_menu">Tutup panel</string>
+    <string name="search_hint">Cari gedung kampus</string>
 </resources>

@@ -1,6 +1,7 @@
 <resources>
-    <color name="brand_primary">#2563EB</color>
+    <color name="brand_primary">#3975DC</color>
     <color name="brand_surface">#FFFFFF</color>
-    <color name="text_primary">#1E293B</color>
-    <color name="text_secondary">#64748B</color>
+    <color name="text_primary">#202B3B</color>
+    <color name="text_secondary">#8590A0</color>
+    <color name="border_subtle">#E8EBF0</color>
 </resources>
