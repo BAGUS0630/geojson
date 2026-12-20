@@ -36,6 +36,8 @@ android {
                 storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "jelajahkampus"
                 keyAlias = System.getenv("KEY_ALIAS") ?: "jelajah"
                 keyPassword = System.getenv("KEY_PASSWORD") ?: "jelajahkampus"
+                enableV1Signing = true
+                enableV2Signing = true
             }
         }
     }
